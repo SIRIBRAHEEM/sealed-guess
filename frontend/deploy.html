@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deploy Sealed Guess - Sepolia</title>
+    <meta
+      name="description"
+      content="Deploy the Sealed Guess contract to Sepolia testnet with your own wallet. No private key needed on this page, your wallet signs the transaction."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="seal" aria-hidden="true">S</div>
+          <div>
+            <strong>Sealed Guess</strong>
+            <small>Deploy to Sepolia</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-pill">Sepolia testnet</span>
+          <a class="back-link" href="./index.html">Back to the game</a>
+        </div>
+      </header>
+
+      <main class="deploy-layout">
+        <section class="deploy-card">
+          <p class="eyebrow">One transaction, signed by your wallet</p>
+          <h1>Deploy the contract</h1>
+          <p class="lede">
+            This page deploys the Sealed Guess contract to Sepolia testnet
+            (chain 11155111). Your wallet signs the transaction, so your
+            private key and seed phrase never leave your wallet. The
+            contract takes no constructor arguments. You only need a small
+            amount of Sepolia ETH for gas.
+          </p>
+
+          <div class="deploy-actions">
+            <button id="connect-btn" class="btn btn-gold" type="button">Connect wallet</button>
+            <button id="switch-btn" class="btn btn-ghost" type="button" hidden>Switch to Sepolia</button>
+            <button id="deploy-btn" class="btn btn-dark" type="button" disabled>Deploy contract</button>
+          </div>
+
+          <ul class="detail-list">
+            <li id="address-row" hidden>
+              <span class="label">Wallet</span>
+              <span class="value mono" id="wallet-address"></span>
+            </li>
+            <li id="network-row" hidden>
+              <span class="label">Network</span>
+              <span class="value" id="wallet-network"></span>
+            </li>
+            <li id="balance-row" hidden>
+              <span class="label">Balance</span>
+              <span class="value mono" id="wallet-balance"></span>
+            </li>
+          </ul>
+
+          <p id="status" class="status">Connect your wallet to start.</p>
+
+          <div id="result" class="result-box" hidden>
+            <h2>Contract deployed</h2>
+            <div class="result-row">
+              <span class="label">Contract address</span>
+              <code id="contract-address"></code>
+              <button id="copy-address-btn" class="btn btn-ghost btn-small" type="button">Copy</button>
+              <a id="contract-link" class="explorer-link" href="#" target="_blank" rel="noreferrer" hidden>View on Etherscan</a>
+            </div>
+            <div class="result-row">
+              <span class="label">Transaction hash</span>
+              <code id="tx-hash"></code>
+              <button id="copy-tx-btn" class="btn btn-ghost btn-small" type="button">Copy</button>
+              <a id="tx-link" class="explorer-link" href="#" target="_blank" rel="noreferrer" hidden>View transaction</a>
+            </div>
+            <p class="next-steps">
+              Next step: copy the contract address and send it back. The
+              game frontend will be pointed at this address
+              (VITE_CONTRACT_ADDRESS) and republished, then the address
+              goes into the submission form with the GitHub repo link.
+            </p>
+          </div>
+
+          <p class="next-steps">
+            Steps: 1. Connect wallet. 2. If asked, switch to Sepolia.
+            3. Tap Deploy contract and confirm in your wallet. 4. Wait for
+            the green box, then copy the contract address.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built for the Zama Developer Program, Season 5: Confidential Gaming.</span>
+        <span>Contract source and tests are in the GitHub repository.</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/deploy.js"></script>
+  </body>
+</html>

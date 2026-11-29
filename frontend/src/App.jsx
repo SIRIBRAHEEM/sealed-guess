@@ -270,7 +270,10 @@ export default function App() {
 
       <footer className="footer">
         <span>Built for the Zama Developer Program, Season 5: Confidential Gaming.</span>
-        <span>Contract source and tests are in the GitHub repository.</span>
+        <span>
+          Contract source and tests are in the GitHub repository.{" "}
+          <a href="./deploy.html">Deploy the contract</a>
+        </span>
       </footer>
     </div>
   );

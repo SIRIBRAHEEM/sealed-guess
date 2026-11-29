@@ -55,6 +55,10 @@ secret and win every round.
   - Set `VITE_CONTRACT_ADDRESS` after deploying to Sepolia and the same
     interface plays against the live contract, encrypting guesses in the
     browser with `@zama-fhe/relayer-sdk`.
+  - `frontend/deploy.html` is a wallet-signed deploy page (see below).
+    It deploys the compiled contract from
+    `frontend/src/sealedGuessArtifact.js` with the visitor's own wallet,
+    so no private key or mnemonic is ever typed into a page or a file.
 
 ## How to run
 
@@ -75,7 +79,23 @@ from 1 to 100 and exactly one player scores the exact hit.
 
 ### Deploy to Sepolia
 
-Set your wallet mnemonic and Infura key with Hardhat vars, then deploy:
+Recommended: use the deploy page, so the deployer wallet signs in the
+browser and no mnemonic is stored anywhere.
+
+1. Open the deploy page (live site: `deploy.html`, or locally with
+   `npm run dev` in `frontend/` then open `/deploy.html`).
+2. Tap **Connect wallet** and approve the connection.
+3. If the wallet is not on Sepolia, tap **Switch to Sepolia** (chain
+   11155111). The page can add the network if the wallet does not have
+   it yet.
+4. Tap **Deploy contract** and confirm the transaction in the wallet.
+   The contract takes no constructor arguments.
+5. When the green box appears, copy the **contract address** (and keep
+   the transaction hash). Paste the address into `frontend/.env` as
+   `VITE_CONTRACT_ADDRESS`, rebuild, and republish the frontend.
+
+Alternative with Hardhat (only if you prefer a local deploy): set your
+wallet mnemonic and Infura key with Hardhat vars, then deploy:
 
 ```bash
 cd contracts
@@ -104,7 +124,9 @@ runs in local demo mode with the same rules.
 
 - Contract: written and tested locally (7 passing tests on mock FHEVM).
 - Frontend: built, playable in demo mode, wired for Sepolia.
-- Sepolia deployment: pending a funded deployer wallet.
+- Deploy page: built (`frontend/deploy.html`), wallet-signed deploy to
+  Sepolia ready. Sepolia deployment is pending the owner signing the
+  deploy transaction with a funded Sepolia wallet.
 - Video pitch and submission: pending deployment.
 
 ## Licence
