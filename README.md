@@ -120,14 +120,22 @@ Open the local URL Vite prints, connect a wallet on Sepolia, start a
 round, and seal your guesses. Without a contract address the interface
 runs in local demo mode with the same rules.
 
+## Live deployment
+
+- Contract (Sepolia): `0x5a3f38628e412e0F7b703DB9fab2dfa72Aa51a3F`
+- Sepolia Etherscan: https://sepolia.etherscan.io/address/0x5a3f38628e412e0F7b703DB9fab2dfa72Aa51a3F
+- The frontend is configured with this address as
+  `VITE_CONTRACT_ADDRESS` in `frontend/.env`.
+
 ## Status
 
-- Contract: written and tested locally (7 passing tests on mock FHEVM).
-- Frontend: built, playable in demo mode, wired for Sepolia.
+- Contract: written and tested locally (7 passing tests on mock FHEVM),
+  deployed to Sepolia at the address above.
+- Frontend: built, playable in demo mode, wired for Sepolia with the
+  deployed contract address.
 - Deploy page: built (`frontend/deploy.html`), wallet-signed deploy to
-  Sepolia ready. Sepolia deployment is pending the owner signing the
-  deploy transaction with a funded Sepolia wallet.
-- Video pitch and submission: pending deployment.
+  Sepolia complete.
+- Video pitch and submission: pending.
 
 ## Licence
 
